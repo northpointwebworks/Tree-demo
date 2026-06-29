@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenGuard Tree Care – Local Tree Service</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--green:#2d6a2d;--green-dark:#1a4a1a;--green-light:#e8f5e8;--green-mid:#3d8b3d;--gray-dark:#2c2c2c;--gray-mid:#555;--gray-light:#f5f5f3;--white:#fff;--border:#ddd;--orange:#e85c2a;--radius:6px}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--gray-dark);background:var(--white);line-height:1.6;font-size:16px}
+  a{color:inherit;text-decoration:none}
+
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:16px;padding:40px 32px 32px;max-width:420px;width:100%;text-align:center;position:relative}
+  .modal-close{position:absolute;top:14px;right:16px;background:#f0f0f0;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;color:#555;line-height:1;display:flex;align-items:center;justify-content:center}
+  .modal-close:hover{background:#e0e0e0}
+  .modal-phone-icon{font-size:48px;margin-bottom:16px}
+  .modal h3{font-size:22px;font-family:Georgia,serif;color:#1a1a1a;margin-bottom:10px}
+  .modal-note{font-family:Arial,sans-serif;font-size:14px;color:#666;line-height:1.6;margin-bottom:20px}
+  .modal-note strong{color:#222}
+  .modal-number{font-family:Arial,sans-serif;font-size:22px;font-weight:bold;color:var(--green-dark);margin-bottom:24px}
+  .modal-btn-close{width:100%;background:var(--orange);color:#fff;border:none;border-radius:8px;padding:15px;font-size:16px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer}
+  .modal-btn-close:hover{background:#c94e22}
+  .modal-footer-note{font-family:Arial,sans-serif;font-size:11px;color:#aaa;margin-top:12px}
+
+  nav{background:var(--green-dark);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100}
+  .nav-logo{color:#fff;font-size:19px;font-weight:bold;letter-spacing:-0.3px}
+  .nav-logo span{color:#7dc97d}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-link{color:#ccc;font-family:Arial,sans-serif;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer;background:none;border:none}
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,0.08)}
+  .nav-phone{color:#fff;font-family:Arial,sans-serif;font-size:14px;background:var(--orange);padding:8px 16px;border-radius:var(--radius);cursor:pointer;border:none;font-weight:bold}
+  .nav-phone:hover{background:#c94e22}
+  @media(max-width:600px){.nav-links{display:none}}
+
+  .emergency-bar{background:#1a3a1a;color:#7dc97d;text-align:center;padding:10px 20px;font-family:Arial,sans-serif;font-size:13px;border-bottom:1px solid #2d5a2d}
+  .emergency-bar button{color:#fff;font-weight:bold;background:none;border:none;cursor:pointer;text-decoration:underline}
+
+  .hero{background:#1e3d1e;color:#fff;padding:70px 20px 76px;text-align:center;position:relative;overflow:hidden}
+  .hero-badge{display:inline-block;background:rgba(125,201,125,0.15);border:1px solid rgba(125,201,125,0.35);color:#7dc97d;font-family:Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:22px}
+  .hero h1{font-size:clamp(26px,6vw,44px);font-weight:bold;line-height:1.2;margin-bottom:16px;color:#fff}
+  .hero p{font-size:17px;color:#b8d8b8;max-width:520px;margin:0 auto 36px;font-family:Arial,sans-serif;line-height:1.7}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:28px}
+  .btn-call-hero{background:var(--orange);color:#fff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;padding:16px 30px;border-radius:var(--radius);display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer}
+  .btn-call-hero:hover{background:#c94e22}
+  .btn-estimate-hero{background:transparent;color:#fff;font-family:Arial,sans-serif;font-size:16px;padding:15px 30px;border-radius:var(--radius);border:2px solid rgba(255,255,255,0.45);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .btn-estimate-hero:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.7)}
+  .trust-line{font-family:Arial,sans-serif;font-size:13px;color:#7dc97d;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .trust-dot{color:#3d6b3d}
+
+  .quick-strip{background:var(--green);padding:0}
+  .quick-strip-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+  .quick-item{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 12px;border-right:1px solid rgba(255,255,255,0.15);cursor:pointer;color:#fff;font-family:Arial,sans-serif;font-size:14px;background:none;border-top:none;border-bottom:none;border-left:none;width:100%}
+  .quick-item:last-child{border-right:none}
+  .quick-item:hover{background:rgba(255,255,255,0.08)}
+  .quick-item .qi-icon{font-size:20px}
+  .quick-item .qi-label{font-size:11px;color:rgba(255,255,255,0.6);display:block}
+  .quick-item .qi-val{font-weight:bold;display:block}
+  @media(max-width:500px){.quick-strip-inner{grid-template-columns:1fr}.quick-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15)}.quick-item:last-child{border-bottom:none}}
+
+  section{padding:56px 20px}
+  .container{max-width:860px;margin:0 auto}
+  .section-label{font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-mid);font-weight:bold;margin-bottom:8px}
+  h2{font-size:clamp(22px,4vw,30px);color:var(--gray-dark);line-height:1.25;margin-bottom:14px}
+  .subtitle{font-family:Arial,sans-serif;color:var(--gray-mid);font-size:16px;margin-bottom:36px;line-height:1.6}
+
+  .services-bg{background:var(--gray-light)}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .service-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:22px 20px}
+  .service-card.emergency{border-left:4px solid var(--orange);border-radius:0 8px 8px 0}
+  .service-icon{font-size:26px;margin-bottom:10px}
+  .service-card h3{font-size:16px;color:var(--green-dark);margin-bottom:6px}
+  .service-card p{font-family:Arial,sans-serif;font-size:14px;color:var(--gray-mid);line-height:1.55}
+
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .why-item{display:flex;gap:14px;align-items:flex-start}
+  .why-check{background:var(--green-light);color:var(--green);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;margin-top:2px}
+  .why-text h4{font-size:15px;color:var(--gray-dark);margin-bottom:4px}
+  .why-text p{font-family:Arial,sans-serif;font-size:14px;color:var(--gray-mid);line-height:1.55}
+
+  .about-bg{background:var(--green-dark);color:#fff}
+  .about-bg h2{color:#fff}
+  .about-body{font-family:Arial,sans-serif;color:#c8e8c8;line-height:1.75;font-size:15.5px}
+  .about-body p+p{margin-top:14px}
+  .about-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+  .stat-num{font-size:32px;font-weight:bold;color:#7dc97d;line-height:1}
+  .stat-label{font-family:Arial,sans-serif;font-size:13px;color:#9fd89f;margin-top:3px}
+
+  .reviews-bg{background:var(--gray-light)}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .review-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:22px 20px}
+  .stars{color:#e8a020;font-size:15px;margin-bottom:10px;letter-spacing:1px}
+  .review-text{font-size:14.5px;color:#444;line-height:1.65;margin-bottom:14px;font-style:italic}
+  .reviewer strong{color:var(--gray-dark);font-size:14px;display:block}
+  .reviewer{font-family:Arial,sans-serif;font-size:13px;color:var(--gray-mid)}
+
+  .contact-bg{background:var(--white);border-top:3px solid var(--green)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  @media(max-width:620px){.contact-grid{grid-template-columns:1fr;gap:32px}}
+  .contact-info h3{font-size:19px;color:var(--green-dark);margin-bottom:12px}
+  .contact-info p{font-family:Arial,sans-serif;font-size:14.5px;color:var(--gray-mid);margin-bottom:20px;line-height:1.65}
+  .contact-link{display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif;font-size:15px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--gray-dark);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left}
+  .contact-link:last-child{border-bottom:none}
+  .contact-link .icon{font-size:20px;color:var(--green)}
+  .contact-link strong{display:block;font-size:12px;color:var(--gray-mid);font-weight:normal;margin-bottom:1px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-family:Arial,sans-serif;font-size:13px;color:var(--gray-mid);margin-bottom:5px}
+  .form-group input,.form-group textarea,.form-group select{width:100%;border:1px solid #ccc;border-radius:var(--radius);padding:11px 13px;font-size:15px;font-family:Arial,sans-serif;color:var(--gray-dark);background:#fafafa;outline:none}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--green-mid);background:#fff}
+  .form-group textarea{min-height:100px;resize:vertical}
+  .btn-submit{width:100%;background:var(--green);color:#fff;border:none;border-radius:var(--radius);padding:15px;font-size:16px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;margin-top:4px}
+  .btn-submit:hover{background:var(--green-mid)}
+
+  footer{background:#111;color:#aaa;padding:36px 20px 80px}
+  .footer-inner{max-width:860px;margin:0 auto}
+  .footer-top{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;margin-bottom:28px}
+  .footer-brand .logo{font-size:17px;font-weight:bold;color:#fff;font-family:Georgia,serif;margin-bottom:6px}
+  .footer-brand .logo span{color:#7dc97d}
+  .footer-brand p{font-family:Arial,sans-serif;font-size:13px;color:#777;line-height:1.6;max-width:220px}
+  .footer-col h4{font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#666;margin-bottom:10px}
+  .footer-col a,.footer-col button{display:block;font-family:Arial,sans-serif;font-size:14px;color:#999;margin-bottom:7px;background:none;border:none;cursor:pointer;text-align:left;padding:0}
+  .footer-col a:hover,.footer-col button:hover{color:#7dc97d}
+  .footer-call{font-size:18px;color:#7dc97d;font-weight:bold;font-family:Arial,sans-serif;background:none;border:none;cursor:pointer}
+  .footer-emergency{font-family:Arial,sans-serif;font-size:12px;color:var(--orange);margin-top:4px}
+  .footer-divider{border:none;border-top:1px solid #222;margin:0 0 16px}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:Arial,sans-serif;font-size:12px;color:#555}
+  .footer-bottom a{color:#555}
+  .footer-bottom a:hover{color:#999}
+
+  .sticky-call{position:fixed;bottom:0;left:0;right:0;z-index:500;display:none}
+  @media(max-width:640px){.sticky-call{display:block}}
+  .sticky-call button{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;padding:16px;width:100%;border:none;cursor:pointer}
+  .sticky-call button:hover{background:#c94e22}
+</style>
+</head>
+<body>
+
+<!-- CALL MODAL -->
+<div class="modal-overlay" id="callModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <div class="modal-phone-icon">📞</div>
+    <h3>Call GreenGuard Tree Care</h3>
+    <p class="modal-note">This is a demo site built by <strong>Northpoint Webworks</strong>.<br><br>On a real client site, this button dials their actual phone number immediately.</p>
+    <div class="modal-number">(555) 123-4567</div>
+    <button class="modal-btn-close" onclick="closeModal()">Got it — close</button>
+    <p class="modal-footer-note">Demo by <a href="https://northpointwebworks.com" target="_blank" style="color:#bbb;">Northpoint Webworks</a></p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Green<span>Guard</span> Tree Care</div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollToId('services')">Services</button>
+    <button class="nav-link" onclick="scrollToId('about')">About</button>
+    <button class="nav-link" onclick="scrollToId('reviews')">Reviews</button>
+    <button class="nav-link" onclick="scrollToId('contact')">Contact</button>
+  </div>
+  <button class="nav-phone" onclick="openModal()">📞 (555) 123-4567</button>
+</nav>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  🌲 Storm damage or fallen tree? We respond fast. <button onclick="openModal()">Call us now: (555) 123-4567</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Emergency Service Available</div>
+  <h1>Fast, Safe Tree Removal<br>When You Need It</h1>
+  <p>Storm damage, fallen trees, and emergency removals. Local crew, quick response, fair pricing.</p>
+  <div class="hero-btns">
+    <button class="btn-call-hero" onclick="openModal()">📞 Call Now – Emergency Service</button>
+    <button class="btn-estimate-hero" onclick="scrollToId('contact')">📋 Request Free Estimate</button>
+  </div>
+  <div class="trust-line">
+    <span>&#x2713; Licensed &amp; Insured</span>
+    <span class="trust-dot">•</span>
+    <span>10+ Years Local Experience</span>
+    <span class="trust-dot">•</span>
+    <span>Free Estimates</span>
+  </div>
+</section>
+
+<!-- QUICK STRIP -->
+<div class="quick-strip">
+  <div class="quick-strip-inner">
+    <button class="quick-item" onclick="openModal()">
+      <span class="qi-icon">📞</span>
+      <div><span class="qi-label">Call anytime</span><span class="qi-val">(555) 123-4567</span></div>
+    </button>
+    <button class="quick-item" onclick="scrollToId('contact')">
+      <span class="qi-icon">📋</span>
+      <div><span class="qi-label">No obligation</span><span class="qi-val">Free Estimate</span></div>
+    </button>
+    <div class="quick-item" style="cursor:default">
+      <span class="qi-icon">⚡</span>
+      <div><span class="qi-label">Response time</span><span class="qi-val">Same-Day Emergency</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2>Tree Services You Can Count On</h2>
+    <p class="subtitle">From emergency callouts to routine maintenance — we handle it all. Give us a call and we'll figure out the best way to help.</p>
+    <div class="services-grid">
+      <div class="service-card emergency">
+        <div class="service-icon">🚨</div>
+        <h3>Emergency Tree Removal</h3>
+        <p>Tree fell on your house or blocking the driveway? We prioritize emergencies and get there as fast as we can.</p>
+      </div>
+      <div class="service-card emergency">
+        <div class="service-icon">⛈️</div>
+        <h3>Storm Damage Cleanup</h3>
+        <p>After bad weather rolls through, we come in and clear everything out — branches, debris, the whole mess.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <h3>Tree Trimming &amp; Pruning</h3>
+        <p>Keep your trees healthy and your property looking good. We trim for both safety and appearance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Stump Grinding</h3>
+        <p>We don't just take the tree — we get rid of the stump too, so you're not left with an eyesore in your yard.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚠️</div>
+        <h3>Hazardous Tree Assessment</h3>
+        <p>Not sure if that leaning tree is a problem? We'll come take a look and give you an honest opinion.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Commercial Tree Services</h3>
+        <p>We work with property managers, HOAs, and businesses. Can handle larger jobs and ongoing maintenance contracts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="container">
+    <div class="section-label">Why GreenGuard</div>
+    <h2>We Do Things the Right Way</h2>
+    <p class="subtitle">No long contracts, no upselling, no leaving a mess behind. Just honest tree work from a crew that actually cares.</p>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-check">⚡</div><div class="why-text"><h4>We show up quickly for emergencies</h4><p>When a tree comes down in a storm, you need someone fast. We do our best to respond same-day when it's urgent.</p></div></div>
+      <div class="why-item"><div class="why-check">🧹</div><div class="why-text"><h4>We clean up everything before we leave</h4><p>Your yard will look better when we're done, not worse. We haul off debris and don't leave stumps or branches behind.</p></div></div>
+      <div class="why-item"><div class="why-check">💲</div><div class="why-text"><h4>Fair pricing, no surprises</h4><p>We give you a clear estimate before we start. The price we quote is the price you pay — we don't nickel and dime.</p></div></div>
+      <div class="why-item"><div class="why-check">🤝</div><div class="why-text"><h4>Local team, not a call center</h4><p>When you call us, you're talking to someone on our crew, not a dispatcher three states away. We actually know the area.</p></div></div>
+      <div class="why-item"><div class="why-check">🛡️</div><div class="why-text"><h4>Licensed, insured, and certified</h4><p>Tree work is dangerous. We carry full liability insurance and worker's comp so you're protected if something goes wrong.</p></div></div>
+      <div class="why-item"><div class="why-check">📞</div><div class="why-text"><h4>We actually answer the phone</h4><p>No voicemail loops or callback windows. Call us and a real person picks up — especially during storm season.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-bg" id="about">
+  <div class="container">
+    <div class="section-label" style="color:#7dc97d">Our Story</div>
+    <h2 style="color:#fff">Started Small, Built on Referrals</h2>
+    <div class="about-body">
+      <p>GreenGuard started over a decade ago with a pickup truck, a chainsaw, and a lot of word-of-mouth from neighbors who needed help cleaning up after a bad storm season. We weren't some big company back then — just a small crew that worked hard, showed up when we said we would, and left the yard better than we found it.</p>
+      <p>Most of our early customers found us through someone they knew. A neighbor would recommend us, we'd do good work, and they'd tell the next person. That's still how a lot of our business comes in today. We think that says something.</p>
+      <p>If you're dealing with a tree situation and you're not sure what to do, just call us. We'll talk you through it and tell you what we think — no pressure.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years in Business</div></div>
+      <div class="stat"><div class="stat-num">1,200+</div><div class="stat-label">Jobs Completed</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Licensed &amp; Insured</div></div>
+      <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Emergency Response</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg" id="reviews">
+  <div class="container">
+    <div class="section-label">What People Say</div>
+    <h2>Real Reviews From Real Customers</h2>
+    <p class="subtitle">We don't make these up. Here's what some of our customers have said about working with us.</p>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Had a massive oak come down during the storm last August — took out part of my fence and was leaning on the roof. Called GreenGuard at 7am and they were out by noon. Cleaned everything up, no damage to the house. Would use them again in a heartbeat."</p><div class="reviewer"><strong>Marcus T.</strong> Emergency tree removal</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"These guys are the real deal. Got three other quotes and theirs wasn't the cheapest but they were the only ones who actually came out and looked at the trees before quoting me. Yard looked great when they left."</p><div class="reviewer"><strong>Sandra &amp; Phil K.</strong> Long-time customers</div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p class="review-text">"Good experience overall. They were a little behind schedule on the day of the job but called ahead to let me know, which I appreciated. Fair price and cleaned everything up same day."</p><div class="reviewer"><strong>DeShawn M.</strong> Tree trimming &amp; cleanup</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"I manage a small apartment complex and we use GreenGuard every year for our spring cleanup. They're reliable, professional, and don't leave a mess. Highly recommend for property managers."</p><div class="reviewer"><strong>Renata V.</strong> Property manager, repeat customer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2>Request a Free Estimate</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Call or message us — we'll get back to you fast.</h3>
+        <p>For emergencies, please call directly. For non-urgent requests, fill out the form and we usually respond within a few hours.</p>
+        <button class="contact-link" onclick="openModal()">
+          <span class="icon">📞</span>
+          <div><strong>Phone / Emergency Line</strong>(555) 123-4567</div>
+        </button>
+        <a class="contact-link" href="mailto:hello@greenguardtreecare.com">
+          <span class="icon">✉️</span>
+          <div><strong>Email</strong>hello@greenguardtreecare.com</div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <span class="icon">🕐</span>
+          <div><strong>Hours</strong>Mon–Sat: 7am–6pm | Emergency calls 24/7</div>
+        </div>
+        <div class="contact-link" style="cursor:default">
+          <span class="icon">📍</span>
+          <div><strong>Service Area</strong>Serving the greater metro area and surrounding towns</div>
+        </div>
+      </div>
+      <div>
+        <div class="form-group"><label>Your name</label><input type="text" id="fname" placeholder="First and last name"></div>
+        <div class="form-group"><label>Best phone number</label><input type="tel" id="fphone" placeholder="(555) 000-0000"></div>
+        <div class="form-group"><label>What do you need?</label>
+          <select id="fservice">
+            <option value="">Select a service...</option>
+            <option>Emergency tree removal</option>
+            <option>Storm damage cleanup</option>
+            <option>Tree trimming / pruning</option>
+            <option>Stump grinding</option>
+            <option>Hazardous tree assessment</option>
+            <option>Commercial services</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell us what's going on</label><textarea id="fmsg" placeholder="Describe the situation — where the tree is, what happened, any urgency..."></textarea></div>
+        <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Request Emergency Help &rarr;</button>
+        <p style="font-family:Arial,sans-serif;font-size:12px;color:#999;margin-top:10px;text-align:center">For urgent situations, call us directly at (555) 123-4567</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Green<span>Guard</span> Tree Care</div>
+        <p>Local tree service you can count on. Emergency response, honest pricing, and a clean worksite every time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <button onclick="scrollToId('services')">Emergency Removal</button>
+        <button onclick="scrollToId('services')">Storm Cleanup</button>
+        <button onclick="scrollToId('services')">Tree Trimming</button>
+        <button onclick="scrollToId('services')">Stump Grinding</button>
+        <button onclick="scrollToId('services')">Commercial Work</button>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <button class="footer-call" onclick="openModal()">(555) 123-4567</button>
+        <div class="footer-emergency">🟠 Emergency calls answered 24/7</div>
+        <a href="mailto:hello@greenguardtreecare.com" style="margin-top:10px;display:block">hello@greenguardtreecare.com</a>
+        <button onclick="scrollToId('contact')" style="margin-top:6px">Request an estimate</button>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>&copy; 2025 GreenGuard Tree Care. Licensed &amp; Insured.</span>
+      <span>Website designed by <a href="https://northpointwebworks.com" target="_blank" style="color:#888">Northpoint Webworks</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CALL (mobile) -->
+<div class="sticky-call">
+  <button onclick="openModal()">📞 Call Now — Emergency Service</button>
+</div>
+
+<script>
+function openModal(){document.getElementById('callModal').style.display='flex'}
+function closeModal(){document.getElementById('callModal').style.display='none'}
+document.getElementById('callModal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function handleSubmit(){
+  var n=document.getElementById('fname').value.trim();
+  var p=document.getElementById('fphone').value.trim();
+  if(!n||!p){alert('Please fill in your name and phone number so we can get back to you.');return}
+  var btn=document.getElementById('submitBtn');
+  btn.textContent='✓ Request Sent! We\'ll be in touch soon.';
+  btn.style.background='#2d6a2d';
+  btn.disabled=true;
+  setTimeout(function(){
+    btn.innerHTML='Request Emergency Help &rarr;';
+    btn.style.background='';
+    btn.disabled=false;
+    document.getElementById('fname').value='';
+    document.getElementById('fphone').value='';
+    document.getElementById('fservice').value='';
+    document.getElementById('fmsg').value='';
+  },5000);
+}
+</script>
+</body>
+</html>
